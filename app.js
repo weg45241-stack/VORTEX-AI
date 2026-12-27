@@ -308,40 +308,20 @@ async function refreshApiStatus() {
 }
 
 document.getElementById("connect-api").addEventListener("click", () => {
-  apiKeyInput.value = "";
+  if (apiKeyInput) apiKeyInput.value = "";
   apiDialog.showModal();
 });
 document.getElementById("api-dialog-close").addEventListener("click", () => apiDialog.close());
 document.getElementById("api-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  const apiKey = apiKeyInput.value.trim();
-  if (!apiKey) return;
-  try {
-    const response = await fetch("/api/config", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ apiKey }),
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Не удалось подключить ключ.");
-    apiKeyInput.value = "";
-    apiDialog.close();
-    await refreshApiStatus();
-    showToast("Ключ добавлен в память сервера. Можно отправить сообщение.");
-  } catch (error) {
-    showToast(error instanceof Error ? error.message : "Не удалось подключить ключ.");
-  }
+  if (apiKeyInput) apiKeyInput.value = "";
+  apiDialog.close();
+  showToast("Задай OPENAI_API_KEY в Vercel: Settings → Environment Variables.");
 });
 document.getElementById("disconnect-api").addEventListener("click", async () => {
-  try {
-    const response = await fetch("/api/config", { method: "DELETE" });
-    if (!response.ok) throw new Error(`Не удалось отключить ключ (${response.status}).`);
-    apiKeyInput.value = "";
-    await refreshApiStatus();
-    showToast("Ключ отключён на сервере.");
-  } catch (error) {
-    showToast(error instanceof Error ? error.message : "Не удалось отключить ключ.");
-  }
+  if (apiKeyInput) apiKeyInput.value = "";
+  apiDialog.close();
+  showToast("Удалить ключ можно в Vercel: Settings → Environment Variables.");
 });
 
 renderChatList();

@@ -145,11 +145,9 @@
       <form id="api-form">
         <div class="dialog-top"><div><span class="dialog-eyebrow">ПОДКЛЮЧЕНИЕ МОДЕЛИ</span><h2>OpenAI API</h2></div><button class="dialog-close" id="api-dialog-close" type="button" aria-label="Закрыть">×</button></div>
         <p class="api-dialog-info">Создай API-ключ в <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">кабинете OpenAI</a> и вставь его сюда. API оплачивается отдельно от подписки ChatGPT.</p>
-        <label for="api-key">Секретный API-ключ</label>
-        <div class="input-shell api-key-shell"><span>⚿</span><input id="api-key" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false" required /></div>
-        <p class="api-security-note">Ключ передаётся серверу по HTTPS и хранится только в памяти сервера — не в браузере и не в истории. Он сбросится при перезапуске сервера. Не делись ссылкой на приложение.</p>
-        <button class="primary-button dialog-submit" type="submit">Подключить OpenAI <span>→</span></button>
-        <button class="disconnect-button" id="disconnect-api" type="button">Отключить ключ на сервере</button>
+        <p class="api-security-note">Ключ задаётся только в Vercel: <strong>Settings → Environment Variables</strong>. Имя переменной — <strong>OPENAI_API_KEY</strong>. Не вводи ключ в чат или репозиторий.</p>
+        <button class="primary-button dialog-submit" type="submit">Я понимаю <span>→</span></button>
+        <button class="disconnect-button" id="disconnect-api" type="button">Проверить настройку удаления ключа</button>
       </form>
     </dialog>
     <script src="app.js"></script>
