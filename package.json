@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "VORTEX AI web application",
+  "scripts": {},
   "engines": {
     "node": ">=20"
   }
