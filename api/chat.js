@@ -3,7 +3,7 @@ const SYSTEM_PROMPT =
   "Be clear about uncertainty and never claim to have performed actions you did not perform. " +
   "Do not assist with harmful, illegal, abusive, or unauthorized activity.";
 
-module.exports = async function handler(request, response) {
+module.exports = async (request, response) => {
   response.setHeader("Cache-Control", "no-store");
 
   if (request.method !== "POST") {
