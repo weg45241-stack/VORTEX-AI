@@ -4,10 +4,7 @@ const SYSTEM_PROMPT =
   "Do not assist with harmful, illegal, abusive, or unauthorized activity.";
 
 module.exports = async (request, response) => {
-  response.setHeader("Cache-Control", "no-store");
-
   if (request.method !== "POST") {
-    response.setHeader("Allow", "POST");
     response.status(405).json({ error: "Используй POST-запрос." });
     return;
   }
